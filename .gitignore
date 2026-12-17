@@ -1,0 +1,20 @@
+# Збірка Rust
+target/
+**/target/
+
+# Зібрані exe: містять вшитий приватний ключ — не комітити
+*.exe
+!pgpedit/pgpedit-demo.exe
+*.res
+
+# Архіви, локальні копії конфігів з ключами
+*.zip
+*.7z
+config_real*.js
+*.local.js
+*.local.html
+
+# Системне
+.DS_Store
+Thumbs.db
+desktop.ini

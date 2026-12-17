@@ -1,0 +1,28 @@
+// pgpedit resources
+#pragma code_page(65001)
+1 24 "pgpedit.manifest"
+1 ICON "pgpedit.ico"
+
+1 VERSIONINFO
+FILEVERSION 17,4,0,0
+PRODUCTVERSION 17,4,0,0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", "pgpedit - Microsoft Edit with OpenPGP"
+      VALUE "FileVersion", "17.4"
+      VALUE "ProductName", "pgpedit"
+      VALUE "ProductVersion", "17.4"
+      VALUE "OriginalFilename", "pgpedit.exe"
+      VALUE "LegalCopyright", "Based on Microsoft Edit (MIT License)"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

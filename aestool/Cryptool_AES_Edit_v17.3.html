@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<!--
+    AES Edit v17.3
+    Блокнот у стилі Microsoft Edit з вбудованим AES-256-GCM (Web Crypto, без бібліотек).
+    Ключ — тільки PIN; формат повідомлень сумісний з AES Tool.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AES Edit v17.3</title>
+<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABmJLR0QA/wD/AP+gvaeTAAACJElEQVQ4jX2Sy2sTURTGfzczyYS0xorUmIS01qYPEhVs1Z2LEndduIqIDyxoWy2o4NJ/oOBWsLgUunAhCdrUhbhyI7S0CFKCJW1pirHYh4akec7MdRFSMqbttzsf5/tdzrlHcIja28OtDlf5PECloH3f2lrKH9Qn/jc8ngstirM42eJyjfb29jlBsry8XCoU869lpfg8k8kUDgWEw2FHdq/0eXj4+tXbd+6iaRoApVKZ6ek3zCYSX7ztx68tLCxU6xmlEWB3tT0bGoo8ePhoAlVV2dneplgo4Ha7GRgYZHMz07mU/PE3l939Ws/YGgE25Eg0egOAmZn3jI3dT4+Pj6ZnEwkAotGbIBixZhrkdDl7T3u9AMRjMdAdF6uKcSkWfweA3+/HqWn9jRl1f3nd3af0qqlOTb0CIL+XR6r6pKILcrkcdd80TXtHR8eJdDr9x7LErq6epM9t9g/4TY7S3IaNrYJYXF1JDe4DAoE+n2kzfsZuVehsOxqwuiuIvtVQsfvW15O/VICqIhyKBLsi0U1I7diQSEtQIAieNHHaa3VZSM2yg7pefDtLz5XhA96WxOc/ci+4ZnGbAAYKZ/rO0XykkuTcpyZsE+BpKMX8hwmkdQKEgMchk2LV6qsAmhRlHShVwXdMEuk2Dhihpmypdjp2Q1bA8o3BRU+rDF0OmNqhaWAxYytncmJ1bSUVsoxgGJVIOut4spFTfUcBkOZvXZUv6+U/9LfJFaHfhTsAAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAEDUlEQVRYhcWX209cVRSHv3WYAQq0YrkIg9wKpZAhgsam4GOjVFMusTHaRvFSqykGEk188T/QF2PEhiZaGrGJRlONaQXaNGnsg7by0EDBtGW4TctwKdAWS1OYmbN8IEOZYW5ctL+nk7XW2b/v7L32PufAI5as5Z6s/KKnxDR3oqQAmMKUYXi7bg4N9fxnAHa7PfbuPwsNKtoEFIQoGxCVLx/bHHu0r69vYcMAMnO3lwj6k4BdRCguLsFuLyUtLRWAW7em6O29wrVrV1FVEK4oxquu4etX1w1gyy18RuAc8HhZeTkH3zlEdk5O0FrnyAitrd/Q09MNMKPwvGvEcXnNAHl5eRkLarkskLFv3yu8/kY9IuGZVZUTJ9r45eeTgI65DfPpyaGhiVD1MeEGS0xObRXYVVW1h4PvvhfRHEBEKCsrZ3p6isHBwc0WlazZu7dPhqwPlcjJKbR7hSupKanSfKSFuLg4v/ydO7fp7etFEOz2UpKTk/3yDx7M09h4mJnpafUqpeNOx9/BfCyhAEzRt0CkurZ2hfmpU7/yXdu3eDweAKxWK2/Wv83empqlmvj4OKr31tLWdlwMqAc+CeZjhAIA2Q1QUfGcX/TSpYscbz2Gx+OZA1pQPep2u+8fa/2arq6//GorKisXR4LdoVxCAigUJSYmkp6e7hdv/+20D/C10RHHB6POgQZV9gO0t5/2q83IyGBT/CYQdqwaAEhKSEhcEZycXGzo0ZH+Dl/M5XS0A4yPja0cJCkJYEsok5A9AIhpeuju7vYLzs8vHnC2nKKAaTWZn19YUW+qCWGaPWjCllewX1S+DwO3aqkaL7ic188FxlcsgS1v+4GNNgcQMc/Y8gurAuOBS2CI6hcAKQnQVOEmfWUbrErOWfjqTyv3FjDEpIWAF5kfQNa2bYV4SYdF85pi7/rcgV2AKnx2wQqwLTu7sODGDceAL++3BGIaNt+1bYuu29yngq0Px9IYspfnwm3D/0XhtuGSHNNC36SB14xu0BgDyjKVvOTIN0QE+MNp8FFHHBlpWxEjuglT02T8wgxHqud5Nis8RESA80MxvPTiHlqONEdl7tOh9xs4298ZESDiI3m8EBvwNoxGSZuTcJuRvx8izkBZpsnnHR18bLEQY7FGZe71uDnT2UnTzsg7KSJAXbEXYY7evh+jMvepaafycoln/QAiUFfipa5k/YdSMD3yc8AfwKM3fZcDM2v5aQou1+zDsdQwXctzgS7yZG7hgEJ+Uiw0VrrJCfkpEZ0m56D5opXp+wBMjI44MoGl7gzsATUNDotJx70FjE9/j67ro5WKfrjcHIL0gGvIcRY1q0CHN9B7QkUPuIYHfghMhF3oJ3J35MeohvoRjUpi8ThHBwf7CXhyn/4FN7Fhtg2UulYAAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" sizes="48x48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAABmJLR0QA/wD/AP+gvaeTAAAIr0lEQVRoge2Ze3BU1R3HP+fe3SQbNpvNAxIIJNlsAjoGYgng+BqgEAzj+Ij4YIpO8dEKaqvjc0q1qKOtqFWnViuOWkWJDUrRdkaNEEGxPngESI0mw2aTkHeybLJ5J3vvnv4RGliWjXsh8Y/W73/n/H7nd77fe37nnN+9F37Ej/j/hhjPYBkZZ0/VhHY5Ul4EZANTjpnagcNCys9Niv6Purq61vGac1wETJ+eNVuqynrgSkAFsNvtxMcnANDV5cXn8/3XXUOwTQ3wyJEjrsoznfuMBOTn55tbOnyPCsF9Qgh1Tl4eixctIe/cc4mPjw/y9fl8HDx4gF07yzh06BCABjzZVD99PezSfnABkyefY42KHdwGYqnD4WDN2jvIycmJaGx1dRUbX3qRuro6EGwf7ou+qqOjsvd0eJyWgOzs7OgBP6XAwqVLC/jlrWsxmUyGYvj9fja+9CKffFIGsNNujS6srKwcNspFNToAwGJLehFYUVi4nFvX3IaqGg+jqirzF5xHZ2cX7hqXY3BYT+rxeT8wHMfogGnpM5cK5HPn5M4W99xzL4qinNKvtaWFquoqWppbUBQFq9Ua4iOEYO7cfCq/qaCjo2NefELiru4ub70RPoZTKC0je7/ZbJ77p+dfICUlNcS+d88eios3U19fG9SfmZnJz1bdwLx580PGtDQ3c+edd6D5tT1NR1znGeFjaAWmzph5sRBy3bJll7Bw4eIQe/Hmt3j55b/g83X1StgkBK9I+ECB1q6urlm7d38WJWWA3NlzgsbFxcXhOerB7a5Js9kTP+7xeRsj5WRo5ylKYCVAwbLCENuOHdt5990tSNgnNIqam1xBJKY5nY8ITby3ZUvJ3JTUVBYvXhI0vmDpMrZ/XApCXgd8GTEnIwIELEpKTsLhcAT1Dw0N8eam1wGahWYqbDqJPEBzTU2DbqYQaNv0xuv4/cEHjjM7G7s9ARA/NcIpYgH5+flmCbOyHM4QW/n+/fT09AD8samp6mi4GK0uV4eQPOvz+Thw4ECQTQhBltMJkrNgUcSZEbGA9vbeyYCalJQUYqutdR+LppR9X5yAYDuAu8YVYkseiW3OzKxLjpRXxAL8qogCUM2hD2dwcBAAXSq+EONJCAiTF6C/fyDEZo6OGolHTEykvAztAQAhx7WAPePYxu5/oL+/n7a21pA+ALOup6enzxzzoUhdnx5Qxo5jBN8rOXnWrLjowcADEnmzgNCbawIgBfVKQDzTeOTwC4A+lu+YAlKczikmTZQBueNJ0AA+tJgpcrlcQ+Ecxkwhk8ZmINeswk1zNRZlBZhkluPO8kR0D8H735p491sVKVk+4JcPAg+F8w+7AtPSsy4SQtkN8PTyYRY7AhNANzw27jXx8l4TgCYVNbe5trr6VH5hN5wQYhnA2VPkD04e4OZ8nenxEsAkAvqKcH5hU0ggpkkgKyGYvJSgT1AWqQLEsZwwKZI5KQEafSoSHOHGhBUgpVQRAuWEJOsegvZeQWCiBCiQYpVYo463AYSUYXlGfJFJObHkAfQAtPUKpIE5Ir7INEkQ+X81mBjyjyxPdpJGevxxY78GXx0xcaozImlSgLyUkaP9mzbB4W4rfXo0VtMwqdG9zEqWpNsl5ggv5YgFnBivrVeg5VzLjbfcDsDv713NqvjDo/aeAYFl7o2svH51SJyn1t1KHt/wjnsqFxf9glWXXYvNZqO7u5vKinJee249+WnuSGkZLyUAvvYkc/dDd+GureW8BQuYMetcunwu7DHHV8Fut5GePoMnHn+YgZ7O0X6h9eP2CuYtv5HCK1by8G/uQfX7CChmbJPTUdSI67jTEyCB/thMpk5NZd39d+HX1rJy9W28tm4HhRmdIf7tNQcpSi4/3pEOX7VaKZh3Ae4aN7LhMwqdfZhV6PNBo81iiI/harTKo7Jw2RV0d3dj9bdSuq0Ep9OJ15x+Sv9URy5bjp7PlqPn80ZTPh/WxTPV0s++PV+SlzeHy9ZuoHRwISUNM/m00UqWLbTMHguGV6CiN42niq7hvb9vJd/WSHlHNMPDw8y/uIDafRU4EoKPkILLrqG3tw8Ab6eXfSWPkhHvo+yrEjZ4PFxRdDVP/HkTQgiqKit4+sHbWZ9cNzEChjSwpORgsVj4+svd9B1Nw9vXR/mBg6xY+XPWlxXjSGgOGvP8ht/xE3vHaHuOfSTNliS56Gqt4/1nd9Dit5M95wLuuOs+Fl5+A+7vHuOs5MjOUkMC9rfFctXtN6NpOo88/uRov6KqxFmtiHgHugwWEK1o2LSm0bYmobzFxB5PAotSPSxIqkFV4M3dHvRf3c2kuAT8Bj71GhJQq8/g/vMv5LVXNnJg51ZiokY+K9V6NN56558UXrWKQ2/vJW2Sf3RMYdH1eFqOjLY/Litlvq2BWx54hhZ3JTsq9jE0MMDVq1egqipffLqdNVNCpj5zAW29As+wleK3S/hi10esnn68OKw2W/jDhg04nTns6UylaFID5Qcr2Vz8N0AQk5Qx6qtGWUiM0dlW/CrZufO48JLriIuLo729nXt/vYYcvZwYAyV7xAISYuD6aeXon5dTdFJ+5tgHSGj/K7TD1RmQYJEU9JXC56UhcVZMgcRYiYNdeF27aa+Oo15aiKObS2P7iLKAycCrccQCYqMks1Mlbb0C/aTqWhEwxRos6uT2qZAYo5NIF9AVFEeMhwAhhC4hiKw1CiYlyB+knOaEuYUQYd+Lw5fTyFoQ/LtNQQsITIo8FszYEp8J3N5jEwnCfuwNexNLoW4FtAaf4NX9p/Uf5IxQVqNS5RmhJyWhm+kYxnyWaRk5j4H8rQBWnKNx5dk6NmO1lmH0DAt2uhVeLzehBUDCR831ruXh/McUMPIvTG4Fcen4U40EokI3y6WtLldHOI8xc8Pr9eo9vs6SOHtCh0DMBBLHneOp0SgEz2mDsTe1NXzXNZajoe2YmZlpDwSiJlSEriu+sT7R/8/hP9KkNoBlYCJZAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+
+
+<script>
+/* ===== BEGIN NOBLE CRYPTO (@noble/ciphers 1.3.0 + @noble/hashes 1.8.0, MIT) — AES-GCM і PBKDF2 на чистому JS ===== */
+(()=>{function ht(t){return t instanceof Uint8Array||ArrayBuffer.isView(t)&&t.constructor.name==="Uint8Array"}function kt(t){if(typeof t!="boolean")throw new Error(`boolean expected, not ${t}`)}function w(t,...e){if(!ht(t))throw new Error("Uint8Array expected");if(e.length>0&&!e.includes(t.length))throw new Error("Uint8Array expected of length "+e+", got length="+t.length)}function G(t,e=!0){if(t.destroyed)throw new Error("Hash instance has been destroyed");if(e&&t.finished)throw new Error("Hash#digest() has already been called")}function Q(t,e){w(t);let n=e.outputLen;if(t.length<n)throw new Error("digestInto() expects output buffer of length at least "+n)}function at(t){return new Uint8Array(t.buffer,t.byteOffset,t.byteLength)}function L(t){return new Uint32Array(t.buffer,t.byteOffset,Math.floor(t.byteLength/4))}function B(...t){for(let e=0;e<t.length;e++)t[e].fill(0)}function O(t){return new DataView(t.buffer,t.byteOffset,t.byteLength)}var Ot=new Uint8Array(new Uint32Array([287454020]).buffer)[0]===68;function Kt(t){if(typeof t!="string")throw new Error("string expected");return new Uint8Array(new TextEncoder().encode(t))}function K(t){if(typeof t=="string")t=Kt(t);else if(ht(t))t=C(t);else throw new Error("Uint8Array expected, got "+typeof t);return t}function ut(t,e){if(t.length!==e.length)return!1;let n=0;for(let o=0;o<t.length;o++)n|=t[o]^e[o];return n===0}var lt=(t,e)=>{function n(o,...r){if(w(o),!Ot)throw new Error("Non little-endian hardware is not yet supported");if(t.nonceLength!==void 0){let u=r[0];if(!u)throw new Error("nonce / iv required");t.varSizeNonce?w(u):w(u,t.nonceLength)}let s=t.tagLength;s&&r[1]!==void 0&&w(r[1]);let c=e(o,...r),f=(u,h)=>{if(h!==void 0){if(u!==2)throw new Error("cipher output not supported");w(h)}},i=!1;return{encrypt(u,h){if(i)throw new Error("cannot encrypt() twice with same key + nonce");return i=!0,w(u),f(c.encrypt.length,h),c.encrypt(u,h)},decrypt(u,h){if(w(u),s&&u.length<s)throw new Error("invalid ciphertext length: smaller than tagLength="+s);return f(c.decrypt.length,h),c.decrypt(u,h)}}}return Object.assign(n,t),n};function dt(t,e,n=!0){if(e===void 0)return new Uint8Array(t);if(e.length!==t)throw new Error("invalid output length, expected "+t+", got: "+e.length);if(n&&!M(e))throw new Error("invalid output, must be aligned");return e}function z(t,e,n,o){if(typeof t.setBigUint64=="function")return t.setBigUint64(e,n,o);let r=BigInt(32),s=BigInt(4294967295),c=Number(n>>r&s),f=Number(n&s),i=o?4:0,a=o?0:4;t.setUint32(e+i,c,o),t.setUint32(e+a,f,o)}function pt(t,e,n){kt(n);let o=new Uint8Array(16),r=O(o);return z(r,0,BigInt(e),n),z(r,8,BigInt(t),n),o}function M(t){return t.byteOffset%4===0}function C(t){return Uint8Array.from(t)}var H=16,et=new Uint8Array(16),U=L(et),vt=225,Ft=(t,e,n,o)=>{let r=o&1;return{s3:n<<31|o>>>1,s2:e<<31|n>>>1,s1:t<<31|e>>>1,s0:t>>>1^vt<<24&-(r&1)}},m=t=>(t>>>0&255)<<24|(t>>>8&255)<<16|(t>>>16&255)<<8|t>>>24&255|0;function Dt(t){t.reverse();let e=t[15]&1,n=0;for(let o=0;o<t.length;o++){let r=t[o];t[o]=r>>>1|n,n=(r&1)<<7}return t[0]^=-e&225,t}var Vt=t=>t>64*1024?8:t>1024?4:2,j=class{constructor(e,n){this.blockLen=H,this.outputLen=H,this.s0=0,this.s1=0,this.s2=0,this.s3=0,this.finished=!1,e=K(e),w(e,16);let o=O(e),r=o.getUint32(0,!1),s=o.getUint32(4,!1),c=o.getUint32(8,!1),f=o.getUint32(12,!1),i=[];for(let p=0;p<128;p++)i.push({s0:m(r),s1:m(s),s2:m(c),s3:m(f)}),{s0:r,s1:s,s2:c,s3:f}=Ft(r,s,c,f);let a=Vt(n||1024);if(![1,2,4,8].includes(a))throw new Error("ghash: invalid window size, expected 2, 4 or 8");this.W=a;let h=128/a,d=this.windowSize=2**a,l=[];for(let p=0;p<h;p++)for(let x=0;x<d;x++){let g=0,y=0,b=0,k=0;for(let A=0;A<a;A++){if(!(x>>>a-A-1&1))continue;let{s0:$,s1:St,s2:Ct,s3:Tt}=i[a*p+A];g^=$,y^=St,b^=Ct,k^=Tt}l.push({s0:g,s1:y,s2:b,s3:k})}this.t=l}_updateBlock(e,n,o,r){e^=this.s0,n^=this.s1,o^=this.s2,r^=this.s3;let{W:s,t:c,windowSize:f}=this,i=0,a=0,u=0,h=0,d=(1<<s)-1,l=0;for(let p of[e,n,o,r])for(let x=0;x<4;x++){let g=p>>>8*x&255;for(let y=8/s-1;y>=0;y--){let b=g>>>s*y&d,{s0:k,s1:A,s2:W,s3:$}=c[l*f+b];i^=k,a^=A,u^=W,h^=$,l+=1}}this.s0=i,this.s1=a,this.s2=u,this.s3=h}update(e){G(this),e=K(e),w(e);let n=L(e),o=Math.floor(e.length/H),r=e.length%H;for(let s=0;s<o;s++)this._updateBlock(n[s*4+0],n[s*4+1],n[s*4+2],n[s*4+3]);return r&&(et.set(e.subarray(o*H)),this._updateBlock(U[0],U[1],U[2],U[3]),B(U)),this}destroy(){let{t:e}=this;for(let n of e)n.s0=0,n.s1=0,n.s2=0,n.s3=0}digestInto(e){G(this),Q(e,this),this.finished=!0;let{s0:n,s1:o,s2:r,s3:s}=this,c=L(e);return c[0]=n,c[1]=o,c[2]=r,c[3]=s,e}digest(){let e=new Uint8Array(H);return this.digestInto(e),this.destroy(),e}},tt=class extends j{constructor(e,n){e=K(e),w(e);let o=Dt(C(e));super(o,n),B(o)}update(e){e=K(e),G(this);let n=L(e),o=e.length%H,r=Math.floor(e.length/H);for(let s=0;s<r;s++)this._updateBlock(m(n[s*4+3]),m(n[s*4+2]),m(n[s*4+1]),m(n[s*4+0]));return o&&(et.set(e.subarray(r*H)),this._updateBlock(m(U[3]),m(U[2]),m(U[1]),m(U[0])),B(U)),this}digestInto(e){G(this),Q(e,this),this.finished=!0;let{s0:n,s1:o,s2:r,s3:s}=this,c=L(e);return c[0]=n,c[1]=o,c[2]=r,c[3]=s,e.reverse()}};function xt(t){let e=(o,r)=>t(r,o.length).update(K(o)).digest(),n=t(new Uint8Array(16),0);return e.outputLen=n.outputLen,e.blockLen=n.blockLen,e.create=(o,r)=>t(o,r),e}var nt=xt((t,e)=>new j(t,e)),Wt=xt((t,e)=>new tt(t,e));var rt=16,Gt=4,R=new Uint8Array(rt),Mt=283;function st(t){return t<<1^Mt&-(t>>7)}function bt(t,e){let n=0;for(;e>0;e>>=1)n^=t&-(e&1),t=st(t);return n}var Pt=(()=>{let t=new Uint8Array(256);for(let n=0,o=1;n<256;n++,o^=st(o))t[n]=o;let e=new Uint8Array(256);e[0]=99;for(let n=0;n<255;n++){let o=t[255-n];o|=o<<8,e[t[n]]=(o^o>>4^o>>5^o>>6^o>>7^99)&255}return B(t),e})();var Nt=t=>t<<24|t>>>8,ot=t=>t<<8|t>>>24;function zt(t,e){if(t.length!==256)throw new Error("Wrong sbox length");let n=new Uint32Array(256).map((a,u)=>e(t[u])),o=n.map(ot),r=o.map(ot),s=r.map(ot),c=new Uint32Array(256*256),f=new Uint32Array(256*256),i=new Uint16Array(256*256);for(let a=0;a<256;a++)for(let u=0;u<256;u++){let h=a*256+u;c[h]=n[a]^o[u],f[h]=r[a]^s[u],i[h]=t[a]<<8|t[u]}return{sbox:t,sbox2:i,T0:n,T1:o,T2:r,T3:s,T01:c,T23:f}}var yt=zt(Pt,t=>bt(t,3)<<24|t<<16|t<<8|bt(t,2));var jt=(()=>{let t=new Uint8Array(16);for(let e=0,n=1;e<16;e++,n=st(n))t[e]=n;return t})();function Rt(t){w(t);let e=t.length;if(![16,24,32].includes(e))throw new Error("aes: invalid key size, should be 16, 24 or 32, got "+e);let{sbox2:n}=yt,o=[];M(t)||o.push(t=C(t));let r=L(t),s=r.length,c=i=>P(n,i,i,i,i),f=new Uint32Array(e+28);f.set(r);for(let i=s;i<f.length;i++){let a=f[i-1];i%s===0?a=c(Nt(a))^jt[i/s-1]:s>6&&i%s===4&&(a=c(a)),f[i]=f[i-s]^a}return B(...o),f}function Z(t,e,n,o,r,s){return t[n<<8&65280|o>>>8&255]^e[r>>>8&65280|s>>>24&255]}function P(t,e,n,o,r){return t[e&255|n&65280]|t[o>>>16&255|r>>>16&65280]<<16}function gt(t,e,n,o,r){let{sbox2:s,T01:c,T23:f}=yt,i=0;e^=t[i++],n^=t[i++],o^=t[i++],r^=t[i++];let a=t.length/4-2;for(let p=0;p<a;p++){let x=t[i++]^Z(c,f,e,n,o,r),g=t[i++]^Z(c,f,n,o,r,e),y=t[i++]^Z(c,f,o,r,e,n),b=t[i++]^Z(c,f,r,e,n,o);e=x,n=g,o=y,r=b}let u=t[i++]^P(s,e,n,o,r),h=t[i++]^P(s,n,o,r,e),d=t[i++]^P(s,o,r,e,n),l=t[i++]^P(s,r,e,n,o);return{s0:u,s1:h,s2:d,s3:l}}function q(t,e,n,o,r){w(n,rt),w(o),r=dt(o.length,r);let s=n,c=L(s),f=O(s),i=L(o),a=L(r),u=e?0:12,h=o.length,d=f.getUint32(u,e),{s0:l,s1:p,s2:x,s3:g}=gt(t,c[0],c[1],c[2],c[3]);for(let b=0;b+4<=i.length;b+=4)a[b+0]=i[b+0]^l,a[b+1]=i[b+1]^p,a[b+2]=i[b+2]^x,a[b+3]=i[b+3]^g,d=d+1>>>0,f.setUint32(u,d,e),{s0:l,s1:p,s2:x,s3:g}=gt(t,c[0],c[1],c[2],c[3]);let y=rt*Math.floor(i.length/Gt);if(y<h){let b=new Uint32Array([l,p,x,g]),k=at(b);for(let A=y,W=0;A<h;A++,W++)r[A]=o[A]^k[W];B(b)}return r}function Zt(t,e,n,o,r){let s=r?r.length:0,c=t.create(n,o.length+s);r&&c.update(r);let f=pt(8*o.length,8*s,e);c.update(o),c.update(f);let i=c.digest();return B(f),i}var wt=lt({blockSize:16,nonceLength:12,tagLength:16,varSizeNonce:!0},function(e,n,o){if(n.length<8)throw new Error("aes/gcm: invalid nonce length");let r=16;function s(f,i,a){let u=Zt(nt,!1,f,a,o);for(let h=0;h<i.length;h++)u[h]^=i[h];return u}function c(){let f=Rt(e),i=R.slice(),a=R.slice();if(q(f,!1,a,a,i),n.length===12)a.set(n);else{let h=R.slice(),d=O(h);z(d,8,BigInt(n.length*8),!1);let l=nt.create(i).update(n).update(h);l.digestInto(a),l.destroy()}let u=q(f,!1,a,R);return{xk:f,authKey:i,counter:a,tagMask:u}}return{encrypt(f){let{xk:i,authKey:a,counter:u,tagMask:h}=c(),d=new Uint8Array(f.length+r),l=[i,a,u,h];M(f)||l.push(f=C(f)),q(i,!1,u,f,d.subarray(0,f.length));let p=s(a,h,d.subarray(0,d.length-r));return l.push(p),d.set(p,f.length),B(...l),d},decrypt(f){let{xk:i,authKey:a,counter:u,tagMask:h}=c(),d=[i,a,h,u];M(f)||d.push(f=C(f));let l=f.subarray(0,-r),p=f.subarray(-r),x=s(a,h,l);if(d.push(x),!ut(x,p))throw new Error("aes/gcm: invalid ghash tag");let g=q(i,!1,u,l);return B(...d),g}}});function qt(t){return t instanceof Uint8Array||ArrayBuffer.isView(t)&&t.constructor.name==="Uint8Array"}function v(t){if(!Number.isSafeInteger(t)||t<0)throw new Error("positive integer expected, got "+t)}function T(t,...e){if(!qt(t))throw new Error("Uint8Array expected");if(e.length>0&&!e.includes(t.length))throw new Error("Uint8Array expected of length "+e+", got length="+t.length)}function Y(t){if(typeof t!="function"||typeof t.create!="function")throw new Error("Hash should be wrapped by utils.createHasher");v(t.outputLen),v(t.blockLen)}function D(t,e=!0){if(t.destroyed)throw new Error("Hash instance has been destroyed");if(e&&t.finished)throw new Error("Hash#digest() has already been called")}function mt(t,e){T(t);let n=e.outputLen;if(t.length<n)throw new Error("digestInto() expects output buffer of length at least "+n)}function _(...t){for(let e=0;e<t.length;e++)t[e].fill(0)}function V(t){return new DataView(t.buffer,t.byteOffset,t.byteLength)}function E(t,e){return t<<32-e|t>>>e}var Yt=async()=>{};async function At(t,e,n){let o=Date.now();for(let r=0;r<t;r++){n(r);let s=Date.now()-o;s>=0&&s<e||(await Yt(),o+=s)}}function Lt(t){if(typeof t!="string")throw new Error("string expected");return new Uint8Array(new TextEncoder().encode(t))}function N(t){return typeof t=="string"&&(t=Lt(t)),T(t),t}function ct(t){return typeof t=="string"&&(t=Lt(t)),T(t),t}function Bt(t,e){if(e!==void 0&&{}.toString.call(e)!=="[object Object]")throw new Error("options should be object or undefined");return Object.assign(t,e)}var F=class{};function Et(t){let e=o=>t().update(N(o)).digest(),n=t();return e.outputLen=n.outputLen,e.blockLen=n.blockLen,e.create=()=>t(),e}var J=class extends F{constructor(e,n){super(),this.finished=!1,this.destroyed=!1,Y(e);let o=N(n);if(this.iHash=e.create(),typeof this.iHash.update!="function")throw new Error("Expected instance of class which extends utils.Hash");this.blockLen=this.iHash.blockLen,this.outputLen=this.iHash.outputLen;let r=this.blockLen,s=new Uint8Array(r);s.set(o.length>r?e.create().update(o).digest():o);for(let c=0;c<s.length;c++)s[c]^=54;this.iHash.update(s),this.oHash=e.create();for(let c=0;c<s.length;c++)s[c]^=106;this.oHash.update(s),_(s)}update(e){return D(this),this.iHash.update(e),this}digestInto(e){D(this),T(e,this.outputLen),this.finished=!0,this.iHash.digestInto(e),this.oHash.update(e),this.oHash.digestInto(e),this.destroy()}digest(){let e=new Uint8Array(this.oHash.outputLen);return this.digestInto(e),e}_cloneInto(e){e||(e=Object.create(Object.getPrototypeOf(this),{}));let{oHash:n,iHash:o,finished:r,destroyed:s,blockLen:c,outputLen:f}=this;return e=e,e.finished=r,e.destroyed=s,e.blockLen=c,e.outputLen=f,e.oHash=n._cloneInto(e.oHash),e.iHash=o._cloneInto(e.iHash),e}clone(){return this._cloneInto()}destroy(){this.destroyed=!0,this.oHash.destroy(),this.iHash.destroy()}},it=(t,e,n)=>new J(t,e).update(n).digest();it.create=(t,e)=>new J(t,e);function Jt(t,e,n,o){Y(t);let r=Bt({dkLen:32,asyncTick:10},o),{c:s,dkLen:c,asyncTick:f}=r;if(v(s),v(c),v(f),s<1)throw new Error("iterations (c) should be >= 1");let i=ct(e),a=ct(n),u=new Uint8Array(c),h=it.create(t,i),d=h._cloneInto().update(a);return{c:s,dkLen:c,asyncTick:f,DK:u,PRF:h,PRFSalt:d}}function Xt(t,e,n,o,r){return t.destroy(),e.destroy(),o&&o.destroy(),_(r),n}async function Ut(t,e,n,o){let{c:r,dkLen:s,asyncTick:c,DK:f,PRF:i,PRFSalt:a}=Jt(t,e,n,o),u,h=new Uint8Array(4),d=V(h),l=new Uint8Array(i.outputLen);for(let p=1,x=0;x<s;p++,x+=i.outputLen){let g=f.subarray(x,x+i.outputLen);d.setInt32(0,p,!1),(u=a._cloneInto(u)).update(h).digestInto(l),g.set(l.subarray(0,g.length)),await At(r-1,c,()=>{i._cloneInto(u).update(l).digestInto(l);for(let y=0;y<g.length;y++)g[y]^=l[y]})}return Xt(i,a,f,u,l)}function $t(t,e,n,o){if(typeof t.setBigUint64=="function")return t.setBigUint64(e,n,o);let r=BigInt(32),s=BigInt(4294967295),c=Number(n>>r&s),f=Number(n&s),i=o?4:0,a=o?0:4;t.setUint32(e+i,c,o),t.setUint32(e+a,f,o)}function Ht(t,e,n){return t&e^~t&n}function _t(t,e,n){return t&e^t&n^e&n}var X=class extends F{constructor(e,n,o,r){super(),this.finished=!1,this.length=0,this.pos=0,this.destroyed=!1,this.blockLen=e,this.outputLen=n,this.padOffset=o,this.isLE=r,this.buffer=new Uint8Array(e),this.view=V(this.buffer)}update(e){D(this),e=N(e),T(e);let{view:n,buffer:o,blockLen:r}=this,s=e.length;for(let c=0;c<s;){let f=Math.min(r-this.pos,s-c);if(f===r){let i=V(e);for(;r<=s-c;c+=r)this.process(i,c);continue}o.set(e.subarray(c,c+f),this.pos),this.pos+=f,c+=f,this.pos===r&&(this.process(n,0),this.pos=0)}return this.length+=e.length,this.roundClean(),this}digestInto(e){D(this),mt(e,this),this.finished=!0;let{buffer:n,view:o,blockLen:r,isLE:s}=this,{pos:c}=this;n[c++]=128,_(this.buffer.subarray(c)),this.padOffset>r-c&&(this.process(o,0),c=0);for(let h=c;h<r;h++)n[h]=0;$t(o,r-8,BigInt(this.length*8),s),this.process(o,0);let f=V(e),i=this.outputLen;if(i%4)throw new Error("_sha2: outputLen should be aligned to 32bit");let a=i/4,u=this.get();if(a>u.length)throw new Error("_sha2: outputLen bigger than state");for(let h=0;h<a;h++)f.setUint32(4*h,u[h],s)}digest(){let{buffer:e,outputLen:n}=this;this.digestInto(e);let o=e.slice(0,n);return this.destroy(),o}_cloneInto(e){e||(e=new this.constructor),e.set(...this.get());let{blockLen:n,buffer:o,length:r,finished:s,destroyed:c,pos:f}=this;return e.destroyed=c,e.finished=s,e.length=r,e.pos=f,r%n&&e.buffer.set(o),e}clone(){return this._cloneInto()}},I=Uint32Array.from([1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225]);var Qt=Uint32Array.from([1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298]),S=new Uint32Array(64),ft=class extends X{constructor(e=32){super(64,e,8,!1),this.A=I[0]|0,this.B=I[1]|0,this.C=I[2]|0,this.D=I[3]|0,this.E=I[4]|0,this.F=I[5]|0,this.G=I[6]|0,this.H=I[7]|0}get(){let{A:e,B:n,C:o,D:r,E:s,F:c,G:f,H:i}=this;return[e,n,o,r,s,c,f,i]}set(e,n,o,r,s,c,f,i){this.A=e|0,this.B=n|0,this.C=o|0,this.D=r|0,this.E=s|0,this.F=c|0,this.G=f|0,this.H=i|0}process(e,n){for(let h=0;h<16;h++,n+=4)S[h]=e.getUint32(n,!1);for(let h=16;h<64;h++){let d=S[h-15],l=S[h-2],p=E(d,7)^E(d,18)^d>>>3,x=E(l,17)^E(l,19)^l>>>10;S[h]=x+S[h-7]+p+S[h-16]|0}let{A:o,B:r,C:s,D:c,E:f,F:i,G:a,H:u}=this;for(let h=0;h<64;h++){let d=E(f,6)^E(f,11)^E(f,25),l=u+d+Ht(f,i,a)+Qt[h]+S[h]|0,x=(E(o,2)^E(o,13)^E(o,22))+_t(o,r,s)|0;u=a,a=i,i=f,f=c+l|0,c=s,s=r,r=o,o=l+x|0}o=o+this.A|0,r=r+this.B|0,s=s+this.C|0,c=c+this.D|0,f=f+this.E|0,i=i+this.F|0,a=a+this.G|0,u=u+this.H|0,this.set(o,r,s,c,f,i,a,u)}roundClean(){_(S)}destroy(){this.set(0,0,0,0,0,0,0,0),_(this.buffer)}};var It=Et(()=>new ft);globalThis.nobleCrypto={gcm:wt,pbkdf2Async:Ut,sha256:It};})();
+/*! Bundled license information:
+
+@noble/ciphers/esm/utils.js:
+  (*! noble-ciphers - MIT License (c) 2023 Paul Miller (paulmillr.com) *)
+
+@noble/hashes/esm/utils.js:
+  (*! noble-hashes - MIT License (c) 2022 Paul Miller (paulmillr.com) *)
+*/
+
+/* ===== END NOBLE CRYPTO ===== */
+</script>
+
+<style>
+/* ===== ТЕМИ ===== */
+:root {
+    --bg:        #0f1216;
+    --fg:        #d6d6d6;
+    --sel-bg:    #264f78;
+    --caret:     #ffffff;
+    --bar-bg:    #c4c4c4;
+    --bar-fg:    #000000;
+    --bar-hi-bg: #000000;
+    --bar-hi-fg: #ffffff;
+    --dim:       #555555;
+    --dlg-bg:    #c4c4c4;
+    --dlg-fg:    #000000;
+    --dlg-title: #1f4e8c;
+    --field-bg:  #ffffff;
+    --accent:    #1f6fd1;
+    --danger:    #a40000;
+    --ok:        #0a6b0a;
+    --shadow:    rgba(0,0,0,.55);
+}
+body.theme-dos {
+    --bg:        #0000aa;
+    --fg:        #e8e8e8;
+    --sel-bg:    #00aaaa;
+    --caret:     #ffff55;
+    --bar-bg:    #aaaaaa;
+    --bar-fg:    #000000;
+    --bar-hi-bg: #000000;
+    --bar-hi-fg: #ffffff;
+    --dlg-bg:    #aaaaaa;
+    --dlg-title: #0000aa;
+}
+
+/* ===== БАЗА ===== */
+* { box-sizing: border-box; }
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Cascadia Mono", "Cascadia Code", Consolas, "Lucida Console", monospace;
+    font-size: 15px;
+}
+#app {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== МЕНЮ ===== */
+#menubar {
+    display: flex;
+    align-items: stretch;
+    background: var(--bar-bg);
+    color: var(--bar-fg);
+    user-select: none;
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 50;
+}
+#menubar .title {
+    margin-left: auto;
+    padding: 3px 12px;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.menu-top {
+    position: relative;
+    padding: 3px 10px;
+    cursor: default;
+    white-space: nowrap;
+}
+/* букви швидкого виклику не показуємо, щоб меню не зсувалось (див. F1) */
+.menu-top u { display: none; }
+.menu-top.open {
+    background: var(--bar-hi-bg);
+    color: var(--bar-hi-fg);
+}
+.menu-drop {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 290px;
+    background: var(--bar-bg);
+    color: var(--bar-fg);
+    border: 1px solid #000;
+    box-shadow: 4px 4px 0 var(--shadow);
+    padding: 2px 0;
+}
+.menu-top.open .menu-drop { display: block; }
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 2px 12px;
+    white-space: nowrap;
+}
+.menu-item .key { color: #333; }
+.menu-item.hi { background: var(--bar-hi-bg); color: var(--bar-hi-fg); }
+.menu-item.hi .key { color: #ccc; }
+.menu-item.check > span:first-child::before { content: "  "; white-space: pre; }
+.menu-item.check.on > span:first-child::before { content: "✓ "; }
+.menu-sep { border-top: 1px solid #777; margin: 3px 0; }
+
+/* ===== РЕДАКТОР ===== */
+#editor {
+    flex: 1 1 auto;
+    width: 100%;
+    margin: 0;
+    padding: 6px 10px;
+    border: none;
+    outline: none;
+    resize: none;
+    background: var(--bg);
+    color: var(--fg);
+    caret-color: var(--caret);
+    font: inherit;
+    line-height: 1.35;
+    tab-size: 4;
+}
+#editor::selection { background: var(--sel-bg); color: #fff; }
+#editor.nowrap { white-space: pre; overflow-wrap: normal; overflow-x: auto; }
+
+/* ===== ПАНЕЛЬ ПОШУКУ ===== */
+#findbar {
+    display: none;
+    flex: 0 0 auto;
+    background: var(--bar-bg);
+    color: var(--bar-fg);
+    padding: 4px 8px;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    border-top: 1px solid #000;
+}
+#findbar.active { display: flex; }
+#findbar label { white-space: nowrap; }
+#findbar input[type=text] { width: 220px; }
+#findbar .replace-part { display: none; gap: 6px; align-items: center; }
+#findbar.replace .replace-part { display: flex; }
+#find-info { color: #333; min-width: 90px; }
+
+/* ===== СТАТУС ===== */
+#statusbar {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 0;
+    background: var(--bar-bg);
+    color: var(--bar-fg);
+    user-select: none;
+    white-space: nowrap;
+    overflow: hidden;
+}
+#statusbar > span { padding: 2px 10px; border-left: 1px solid #888; }
+#statusbar > span:first-child { border-left: none; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
+#st-msg.err { color: var(--danger); font-weight: bold; }
+#st-msg.ok  { color: var(--ok); }
+#st-state.enc { background: #2d5b2d; color: #fff; }
+#st-state.sig { background: #6b5200; color: #fff; }
+
+/* ===== ДІАЛОГИ ===== */
+#dlg-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+#dlg-overlay.active { display: flex; }
+#dlg-overlay.solid { background: var(--bg); }
+.dlg {
+    background: var(--dlg-bg);
+    color: var(--dlg-fg);
+    border: 1px solid #000;
+    box-shadow: 6px 6px 0 var(--shadow);
+    min-width: 340px;
+    max-width: min(720px, 92vw);
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+}
+.dlg-title {
+    background: var(--dlg-title);
+    color: #fff;
+    padding: 3px 10px;
+    text-align: center;
+}
+.dlg-body {
+    padding: 14px 16px 6px;
+    overflow: auto;
+    white-space: pre-wrap;
+    line-height: 1.4;
+}
+.dlg-body label { display: block; margin-bottom: 6px; }
+.dlg-row { display: flex; gap: 6px; }
+.dlg-row input { flex: 1; }
+.dlg-err { color: var(--danger); min-height: 1.3em; margin-top: 6px; white-space: normal; }
+.dlg-btns {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 16px 14px;
+}
+.dlg pre {
+    margin: 0;
+    font: inherit;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+/* ===== КОНТРОЛИ ===== */
+input[type=text], input[type=password], input[type=number] {
+    font: inherit;
+    padding: 3px 6px;
+    border: 1px solid #000;
+    background: var(--field-bg);
+    color: #000;
+    border-radius: 0;
+    outline: none;
+}
+input:focus { box-shadow: inset 0 0 0 1px var(--accent); }
+input::-ms-reveal { display: none; }
+button {
+    font: inherit;
+    padding: 2px 12px;
+    background: #e6e6e6;
+    color: #000;
+    border: 1px solid #000;
+    border-radius: 0;
+    box-shadow: 2px 2px 0 #000;
+    cursor: pointer;
+}
+button:hover { background: #fff; }
+button:focus { outline: 1px dotted #000; outline-offset: -4px; }
+button:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 #000; }
+button.primary { background: var(--accent); color: #fff; }
+button.primary:focus { outline-color: #fff; }
+
+/* ===== SETUP ===== */
+#setup {
+    display: none;
+    padding: 30px;
+    overflow: auto;
+    height: 100vh;
+}
+#setup .dlg { margin: 0 auto; max-width: 760px; }
+#setup .field { margin-bottom: 12px; }
+#setup input { width: 100%; }
+#setupResult {
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    padding: 8px;
+    min-height: 2.5em;
+    user-select: all;
+}
+
+#file-input { display: none; }
+</style>
+</head>
+
+<body>
+
+<!-- ===== ОСНОВНИЙ ІНТЕРФЕЙС ===== -->
+<div id="app">
+    <div id="menubar"></div>
+    <textarea id="editor" spellcheck="false" autocomplete="off" placeholder=""></textarea>
+    <div id="findbar">
+        <label for="find-q">Знайти:</label>
+        <input id="find-q" type="text" autocomplete="off">
+        <label><input id="find-case" type="checkbox"> Aa</label>
+        <button id="find-prev" title="Shift+F3">◀</button>
+        <button id="find-next" title="F3 / Enter">▶</button>
+        <span class="replace-part">
+            <label for="find-r">Замінити:</label>
+            <input id="find-r" type="text" autocomplete="off">
+            <button id="find-rep1">Замінити</button>
+            <button id="find-repall">Усі</button>
+        </span>
+        <span id="find-info"></span>
+        <button id="find-close" title="Esc">✕</button>
+    </div>
+    <div id="statusbar">
+        <span id="st-msg"></span>
+        <span id="st-state">Текст</span>
+        <span id="st-pos">Ряд 1, Кол 1</span>
+        <span id="st-len">0 симв.</span>
+        <span id="st-wrap">Wrap</span>
+        <span>UTF-8</span>
+    </div>
+</div>
+
+<!-- ===== ДІАЛОГ ===== -->
+<div id="dlg-overlay"></div>
+<input id="file-input" type="file">
+
+<script>
+"use strict";
+
+/* ===== VERSION ===== */
+const APP_VERSION = "v17.3";
+
+/* ===== AES / KDF (формат сумісний з AES Tool) =====
+   Повідомлення: base64( salt(16) || iv(12) || AES-256-GCM(ciphertext) )
+   Ключ: PBKDF2-SHA256(PIN, salt, 200 000 ітерацій). PIN — єдиний секрет, ніде не зберігається у файлі. */
+const PBKDF2_ITERATIONS = 200000;
+const SESSION_KEY = "aes_pin";
+let cachedPin = null;
+
+/* Реалізація: WebCrypto (crypto.subtle), якщо доступний (HTTPS, localhost, file://),
+   інакше — @noble на чистому JS (по http://). Формат і результат однакові. */
+class CryptoUnavailable extends Error {
+    constructor(msg) { super(msg); this.kind = "crypto"; }
+}
+const HAS_SUBTLE = !!(globalThis.crypto && globalThis.crypto.subtle);
+function cryptoImpl() {
+    if (HAS_SUBTLE) return "WebCrypto";
+    if (typeof nobleCrypto !== "undefined") return "noble (чистий JS)";
+    return null;
+}
+function requireCrypto() {
+    if (!(globalThis.crypto && crypto.getRandomValues)) throw new CryptoUnavailable("Криптографія недоступна: немає генератора випадкових чисел");
+    if (!cryptoImpl()) throw new CryptoUnavailable("Криптографія недоступна: немає ні WebCrypto, ні вбудованої бібліотеки noble");
+}
+
+/** PBKDF2-SHA256(PIN, salt, 200 000) → 32 байти ключа */
+async function deriveKeyBytes(pin, salt) {
+    requireCrypto();
+    const pw = new TextEncoder().encode(pin);
+    if (HAS_SUBTLE) {
+        const base = await crypto.subtle.importKey("raw", pw, { name: "PBKDF2" }, false, ["deriveBits"]);
+        return new Uint8Array(await crypto.subtle.deriveBits(
+            { name: "PBKDF2", salt, iterations: PBKDF2_ITERATIONS, hash: "SHA-256" }, base, 256));
+    }
+    return nobleCrypto.pbkdf2Async(nobleCrypto.sha256, pw, salt, { c: PBKDF2_ITERATIONS, dkLen: 32 });
+}
+
+async function gcmEncrypt(keyBytes, iv, data) {
+    if (HAS_SUBTLE) {
+        const k = await crypto.subtle.importKey("raw", keyBytes, { name: "AES-GCM" }, false, ["encrypt"]);
+        return new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, data));
+    }
+    return nobleCrypto.gcm(keyBytes, iv).encrypt(data);
+}
+
+async function gcmDecrypt(keyBytes, iv, data) {
+    if (HAS_SUBTLE) {
+        const k = await crypto.subtle.importKey("raw", keyBytes, { name: "AES-GCM" }, false, ["decrypt"]);
+        return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv }, k, data));
+    }
+    return nobleCrypto.gcm(keyBytes, iv).decrypt(data);
+}
+
+function b64encode(bytes) {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+}
+function b64decode(str) {
+    const bin = atob(str);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+}
+
+async function aesEncryptText(pin, plaintext) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv   = crypto.getRandomValues(new Uint8Array(12));
+    const key  = await deriveKeyBytes(pin, salt);
+    const ct   = await gcmEncrypt(key, iv, new TextEncoder().encode(plaintext));
+    const out = new Uint8Array(salt.length + iv.length + ct.length);
+    out.set(salt, 0);
+    out.set(iv, salt.length);
+    out.set(ct, salt.length + iv.length);
+    return b64encode(out);
+}
+
+async function aesDecryptText(pin, body) {
+    body = body.replace(/\s+/g, "");
+    if (!body) throw new Error("Порожнє повідомлення");
+    const raw = b64decode(body);
+    if (raw.length < 16 + 12 + 16) throw new Error("Занадто коротке для AES-повідомлення");
+    const key = await deriveKeyBytes(pin, raw.slice(0, 16));
+    let pt;
+    try { pt = await gcmDecrypt(key, raw.slice(16, 28), raw.slice(28)); }
+    catch (e) { throw new Error("Невірний PIN або пошкоджене повідомлення"); }
+    return new TextDecoder().decode(pt);
+}
+
+/** Схоже на AES-повідомлення: лише base64, достатня довжина */
+function looksLikeAes(s) {
+    const t = s.replace(/\s+/g, "");
+    return t.length >= 60 && t.length % 4 === 0 && /^[A-Za-z0-9+/]+={0,2}$/.test(t);
+}
+
+/* =====================================================================
+   ДІАЛОГИ (у стилі Edit)
+   ===================================================================== */
+const overlay = document.getElementById("dlg-overlay");
+let dlgOpen = false;
+
+function esc(s) {
+    return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+/**
+ * Універсальний діалог.
+ * opts: { title, html, input:{type,value,label,placeholder}, buttons:[{label,value,primary}],
+ *         validate: async (val) => errorString|null, solid:bool, noCancel:bool }
+ * Повертає Promise<{button, value}>
+ */
+function dialog(opts) {
+    return new Promise(resolve => {
+        dlgOpen = true;
+        closeMenus();
+        const prevFocus = document.activeElement;
+        const buttons = opts.buttons || [{ label: "OK", value: "ok", primary: true }];
+        let inputHtml = "";
+        if (opts.input) {
+            const t = opts.input.type || "text";
+            inputHtml =
+                (opts.input.label ? `<label for="dlg-in">${esc(opts.input.label)}</label>` : "") +
+                `<div class="dlg-row"><input id="dlg-in" type="${t}" autocomplete="off" ` +
+                `placeholder="${esc(opts.input.placeholder || "")}" value="${esc(opts.input.value ?? "")}">` +
+                (t === "password" ? `<button id="dlg-eye" type="button" title="Показати / приховати" tabindex="-1">👁</button>` : "") +
+                `</div><div class="dlg-err" id="dlg-err"></div>`;
+        }
+        overlay.className = "active" + (opts.solid ? " solid" : "");
+        overlay.innerHTML =
+            `<div class="dlg" role="dialog" aria-modal="true">` +
+            `<div class="dlg-title">${esc(opts.title || "")}</div>` +
+            `<div class="dlg-body">${opts.html || ""}${inputHtml}</div>` +
+            `<div class="dlg-btns">` +
+            buttons.map((b, i) => `<button data-i="${i}" class="${b.primary ? "primary" : ""}">${esc(b.label)}</button>`).join("") +
+            `</div></div>`;
+
+        const input = overlay.querySelector("#dlg-in");
+        const errEl = overlay.querySelector("#dlg-err");
+        const eye   = overlay.querySelector("#dlg-eye");
+        const btnEls = [...overlay.querySelectorAll(".dlg-btns button")];
+        let busy = false;
+
+        if (eye) eye.onclick = () => { input.type = input.type === "password" ? "text" : "password"; input.focus(); };
+
+        async function finish(btn) {
+            if (busy) return;
+            const val = input ? input.value : undefined;
+            if (btn.value !== "cancel" && opts.validate) {
+                busy = true;
+                if (errEl) errEl.textContent = "⏳ Перевірка…";
+                let err = null;
+                try { err = await opts.validate(val); } catch (e) { err = e.message || String(e); }
+                busy = false;
+                if (err) {
+                    if (errEl) errEl.textContent = err;
+                    if (input) { input.value = ""; input.focus(); }
+                    return;
+                }
+            }
+            overlay.className = "";
+            overlay.innerHTML = "";
+            document.removeEventListener("keydown", onKey, true);
+            dlgOpen = false;
+            if (prevFocus && prevFocus.focus && prevFocus !== document.body) prevFocus.focus();
+            else editor.focus();
+            resolve({ button: btn.value, value: val });
+        }
+
+        function onKey(e) {
+            if (e.key === "Escape" && !opts.noCancel) {
+                e.preventDefault(); e.stopPropagation();
+                const c = buttons.find(b => b.value === "cancel") || buttons[buttons.length - 1];
+                finish(c);
+            } else if (e.key === "Enter") {
+                const ae = document.activeElement;
+                if (ae && ae.tagName === "BUTTON" && overlay.contains(ae)) { e.preventDefault(); e.stopPropagation(); ae.click(); return; }
+                e.preventDefault(); e.stopPropagation();
+                finish(buttons.find(b => b.primary) || buttons[0]);
+            } else if (e.key === "Tab") {
+                // утримуємо фокус у діалозі
+                const f = [input, ...btnEls].filter(Boolean);
+                const idx = f.indexOf(document.activeElement);
+                e.preventDefault();
+                const next = e.shiftKey ? (idx <= 0 ? f.length - 1 : idx - 1) : (idx + 1) % f.length;
+                f[next].focus();
+            } else if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && btnEls.includes(document.activeElement)) {
+                e.preventDefault();
+                const idx = btnEls.indexOf(document.activeElement);
+                btnEls[(idx + (e.key === "ArrowRight" ? 1 : btnEls.length - 1)) % btnEls.length].focus();
+            }
+            if (!overlay.contains(e.target)) e.preventDefault();
+            e.stopPropagation();
+        }
+
+        btnEls.forEach(el => el.onclick = () => finish(buttons[+el.dataset.i]));
+        document.addEventListener("keydown", onKey, true);
+        const firstFocus = () => (input || btnEls.find((b, i) => buttons[i].primary) || btnEls[0]).focus();
+        firstFocus();
+        setTimeout(firstFocus, 30);
+    });
+}
+
+async function msgBox(title, text, isHtml = false) {
+    await dialog({ title, html: isHtml ? text : esc(text) });
+}
+async function confirmBox(title, text, okLabel = "Так", cancelLabel = "Ні") {
+    const r = await dialog({
+        title, html: esc(text),
+        buttons: [{ label: okLabel, value: "ok", primary: true }, { label: cancelLabel, value: "cancel" }]
+    });
+    return r.button === "ok";
+}
+async function promptBox(title, label, inputOpts = {}, validate) {
+    const r = await dialog({
+        title,
+        input: { label, ...inputOpts },
+        validate,
+        buttons: [{ label: "OK", value: "ok", primary: true }, { label: "Скасувати", value: "cancel" }]
+    });
+    return r.button === "ok" ? r.value : null;
+}
+
+/* =====================================================================
+   РЕДАКТОР: стан, статус-рядок
+   ===================================================================== */
+const editor   = document.getElementById("editor");
+const stMsg    = document.getElementById("st-msg");
+const stState  = document.getElementById("st-state");
+const stPos    = document.getElementById("st-pos");
+const stLen    = document.getElementById("st-len");
+const stWrap   = document.getElementById("st-wrap");
+
+let fileName   = "";
+let fileHandle = null;
+let modified   = false;
+let msgTimer   = null;
+
+function setMsg(text, kind = "", ms = 4000) {
+    stMsg.textContent = text;
+    stMsg.className = kind;
+    clearTimeout(msgTimer);
+    if (ms) msgTimer = setTimeout(() => { stMsg.className = ""; updateTitle(); }, ms);
+}
+
+function updateTitle() {
+    // Заголовок вкладки = ім'я ярлика на робочому столі: без «Без назви»
+    const name = fileName ? fileName + (modified ? " *" : "") : "";
+    document.title = (name ? name + " — " : "") + "AES Edit " + APP_VERSION;
+    const shown = name || "Без назви" + (modified ? " *" : "");
+    const t = document.querySelector("#menubar .title");
+    if (t) t.textContent = shown;
+    if (!stMsg.className) stMsg.textContent = shown;
+}
+
+function detectState(text) {
+    if (looksLikeAes(text)) return ["🔒 AES", "enc"];
+    return ["Текст", ""];
+}
+
+function updateStatus() {
+    const v = editor.value;
+    const p = editor.selectionStart;
+    let line = 1, lastNl = -1;
+    for (let i = v.indexOf("\n"); i !== -1 && i < p; i = v.indexOf("\n", i + 1)) { line++; lastNl = i; }
+    const col = p - lastNl;
+    const selLen = Math.abs(editor.selectionEnd - editor.selectionStart);
+    stPos.textContent = `Ряд ${line}, Кол ${col}` + (selLen ? ` (виділено ${selLen})` : "");
+    stLen.textContent = `${v.length} симв.`;
+    const [label, cls] = detectState(v);
+    stState.textContent = label;
+    stState.className = cls;
+}
+
+editor.addEventListener("input", () => {
+    if (!modified) { modified = true; updateTitle(); }
+    updateStatus();
+});
+["keyup", "click", "select", "focus"].forEach(ev => editor.addEventListener(ev, updateStatus));
+document.addEventListener("selectionchange", () => { if (document.activeElement === editor) updateStatus(); });
+
+/** Заміна діапазону з підтримкою рідного Undo (Ctrl+Z). */
+function replaceRange(start, end, text) {
+    editor.focus();
+    editor.setSelectionRange(start, end);
+    let ok = false;
+    try {
+        ok = text === ""
+            ? (start === end ? true : document.execCommand("delete"))
+            : document.execCommand("insertText", false, text);
+    } catch (e) { ok = false; }
+    if (!ok) {
+        editor.setRangeText(text, start, end, "end");
+        editor.dispatchEvent(new Event("input"));
+    }
+}
+function replaceAll(text) {
+    replaceRange(0, editor.value.length, text);
+    editor.setSelectionRange(0, 0);
+    editor.scrollTop = 0;
+    updateStatus();
+}
+
+/** Повертає {start,end,text,isSel}: виділення або весь текст. */
+function target() {
+    const s = editor.selectionStart, e = editor.selectionEnd;
+    if (e > s) return { start: s, end: e, text: editor.value.slice(s, e), isSel: true };
+    return { start: 0, end: editor.value.length, text: editor.value, isSel: false };
+}
+
+function scrollToCaret() {
+    // надійний спосіб: blur + focus змушує браузер прокрутити до виділення
+    const s = editor.selectionStart, e = editor.selectionEnd;
+    editor.blur();
+    editor.setSelectionRange(s, e);
+    editor.focus();
+}
+
+/* =====================================================================
+   ДІЇ: ФАЙЛ
+   ===================================================================== */
+const FS_API = typeof window.showOpenFilePicker === "function";
+const FILE_TYPES = [
+    { description: "Текст / AES", accept: { "text/plain": [".txt", ".aes", ".enc", ".md", ".log", ".csv", ".json", ".xml", ".ini", ".cfg", ".ps1", ".bat", ".cmd"] } }
+];
+
+async function confirmDiscard() {
+    if (!modified || !editor.value) return true;
+    return confirmBox("Незбережені зміни", "Текст змінено і не збережено.\nПродовжити без збереження?", "Продовжити", "Скасувати");
+}
+
+async function fileNew() {
+    if (!await confirmDiscard()) return;
+    replaceAll("");
+    fileName = ""; fileHandle = null; modified = false;
+    updateTitle(); updateStatus();
+    setMsg("Новий документ", "ok");
+}
+
+function loadText(text, name, handle = null) {
+    replaceAll(text.replace(/\r\n/g, "\n"));
+    fileName = name || "";
+    fileHandle = handle;
+    modified = false;
+    updateTitle(); updateStatus();
+    setMsg(`Відкрито: ${fileName} (${text.length} симв.)`, "ok");
+}
+
+async function fileOpen() {
+    if (!await confirmDiscard()) return;
+    if (FS_API) {
+        try {
+            const [h] = await window.showOpenFilePicker({ types: FILE_TYPES, excludeAcceptAllOption: false });
+            const f = await h.getFile();
+            loadText(await f.text(), f.name, h);
+            addRecent(h);
+            return;
+        } catch (e) {
+            if (e && e.name === "AbortError") return;
+            // інакше — запасний варіант через <input type=file>
+        }
+    }
+    const inp = document.getElementById("file-input");
+    inp.value = "";
+    inp.onchange = async () => {
+        const f = inp.files && inp.files[0];
+        if (f) loadText(await f.text(), f.name, null);
+    };
+    inp.click();
+}
+
+function suggestedName() {
+    if (fileName) return fileName;
+    return detectState(editor.value)[1] === "enc" ? "message.aes.txt" : "untitled.txt";
+}
+
+async function writeToHandle(h) {
+    // для файлів з перетягування браузер один раз питає дозвіл на запис
+    if (typeof h.queryPermission === "function" &&
+        await h.queryPermission({ mode: "readwrite" }) !== "granted" &&
+        await h.requestPermission({ mode: "readwrite" }) !== "granted") {
+        const err = new Error("Немає дозволу на запис у файл");
+        err.name = "NotAllowedError";
+        throw err;
+    }
+    const w = await h.createWritable();
+    await w.write(editor.value);
+    await w.close();
+}
+
+function downloadAs(name) {
+    const blob = new Blob([editor.value], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+async function fileSave(forceAs = false) {
+    try {
+        let saved = false;
+        if (fileHandle && !forceAs) {
+            try { await writeToHandle(fileHandle); saved = true; }
+            catch (e) {
+                if (e && e.name !== "NotAllowedError") throw e;
+                fileHandle = null;   // дозволу нема — зберігаємо як новий файл
+                setMsg("Запис у вихідний файл не дозволено — оберіть, куди зберегти", "err");
+            }
+        }
+        if (saved) {
+            // вже збережено у вихідний файл
+        } else if (typeof window.showSaveFilePicker === "function") {
+            let h;
+            try {
+                h = await window.showSaveFilePicker({ suggestedName: suggestedName(), types: FILE_TYPES });
+            } catch (e) {
+                if (e && e.name === "AbortError") return;
+                throw e;
+            }
+            await writeToHandle(h);
+            fileHandle = h;
+            addRecent(h);
+            fileName = h.name;
+        } else {
+            const name = await promptBox("Зберегти як", "Ім'я файлу (буде завантажено в «Завантаження»):", { value: suggestedName() });
+            if (!name) return;
+            downloadAs(name);
+            fileName = name;
+        }
+        modified = false;
+        updateTitle();
+        setMsg(`Збережено: ${fileName}`, "ok");
+    } catch (e) {
+        await msgBox("Помилка збереження", e.message || String(e));
+    }
+}
+
+/* =====================================================================
+   ОСТАННІ ФАЙЛИ (IndexedDB зберігає «ручки» файлів, тільки Chrome/Edge)
+   ===================================================================== */
+const RECENT_MAX = 8;
+let recentList = [];   // [{ name, handle, ts }]
+
+function idbOpen() {
+    return new Promise((res, rej) => {
+        const r = indexedDB.open("aesedit", 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("kv");
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+    });
+}
+async function idbGet(k) {
+    const db = await idbOpen();
+    return new Promise((res, rej) => {
+        const q = db.transaction("kv").objectStore("kv").get(k);
+        q.onsuccess = () => res(q.result);
+        q.onerror = () => rej(q.error);
+    });
+}
+async function idbSet(k, v) {
+    const db = await idbOpen();
+    return new Promise((res, rej) => {
+        const tx = db.transaction("kv", "readwrite");
+        tx.objectStore("kv").put(v, k);
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+    });
+}
+
+async function loadRecent() {
+    if (!FS_API) return;
+    try { recentList = (await idbGet("recent")) || []; } catch (e) { recentList = []; }
+    rebuildFileMenu();
+}
+async function saveRecent() {
+    try { await idbSet("recent", recentList); } catch (e) {}
+    rebuildFileMenu();
+}
+async function addRecent(handle) {
+    if (!FS_API || !handle) return;
+    const keep = [];
+    for (const r of recentList) {
+        let same = false;
+        try { same = await r.handle.isSameEntry(handle); } catch (e) {}
+        if (!same) keep.push(r);
+    }
+    recentList = [{ name: handle.name, handle, ts: Date.now() }, ...keep].slice(0, RECENT_MAX);
+    await saveRecent();
+}
+
+/** Один запит дозволу одразу на читання й запис — далі Ctrl+S без питань. */
+async function ensurePermission(h) {
+    if (typeof h.queryPermission !== "function") return true;
+    const opt = { mode: "readwrite" };
+    if (await h.queryPermission(opt) === "granted") return true;
+    return (await h.requestPermission(opt)) === "granted";
+}
+
+async function openRecent(i) {
+    const r = recentList[i];
+    if (!r) return;
+    if (!await confirmDiscard()) return;
+    try {
+        if (!await ensurePermission(r.handle)) { setMsg("Доступ до файлу не надано", "err"); return; }
+        const f = await r.handle.getFile();
+        loadText(await f.text(), f.name, r.handle);
+        await addRecent(r.handle);
+    } catch (e) {
+        if (e && e.name === "NotFoundError") {
+            recentList.splice(i, 1);
+            await saveRecent();
+            await msgBox("Останні файли", `Файл «${r.name}» не знайдено (видалено або перенесено).\nЙого прибрано зі списку.`);
+        } else {
+            await msgBox("Помилка відкриття", e.message || String(e));
+        }
+    }
+}
+
+async function clearRecent() {
+    recentList = [];
+    await saveRecent();
+    setMsg("Список останніх файлів очищено", "ok");
+}
+
+function toggleAutoOpen() {
+    store("autoopen", load("autoopen") === "1" ? "0" : "1");
+    refreshChecks();
+    setMsg(load("autoopen") === "1" ? "Останній файл відкриватиметься при запуску" : "Автовідкриття вимкнено", "ok");
+}
+
+/** При запуску: відкрити останній файл, якщо увімкнено. */
+async function autoOpenLast() {
+    if (!FS_API || load("autoopen") !== "1" || !recentList.length) return;
+    const r = recentList[0];
+    try {
+        const st = typeof r.handle.queryPermission === "function"
+            ? await r.handle.queryPermission({ mode: "readwrite" }) : "granted";
+        // браузер дозволяє запит доступу лише після дії користувача — тому питаємо
+        if (st !== "granted" && !await confirmBox("Останній файл", `Відкрити «${r.name}»?`, "Відкрити", "Ні")) return;
+        await openRecent(0);
+    } catch (e) {}
+}
+
+function shortName(n) { return n.length > 42 ? n.slice(0, 20) + "…" + n.slice(-20) : n; }
+
+function rebuildFileMenu() {
+    const items = [
+        { label: "Новий",              act: fileNew },
+        { label: "Відкрити…",          key: "Ctrl+O",       act: fileOpen },
+        { label: "Зберегти",           key: "Ctrl+S",       act: () => fileSave(false) },
+        { label: "Зберегти як…",       key: "Ctrl+Shift+S", act: () => fileSave(true) },
+    ];
+    if (FS_API) {
+        items.push("-");
+        if (recentList.length) {
+            recentList.forEach((r, i) => items.push({ label: `${i + 1}  ${shortName(r.name)}`, act: () => openRecent(i) }));
+        } else {
+            items.push({ label: "(останніх файлів нема)", act: () => {} });
+        }
+        items.push({ label: "Відкривати останній при запуску", check: () => load("autoopen") === "1", act: toggleAutoOpen });
+        if (recentList.length) items.push({ label: "Очистити список", act: clearRecent });
+    }
+    items.push("-", { label: "Заблокувати (вийти)", key: "Ctrl+Shift+L", act: lockApp });
+    MENUS[0].items = items;
+    if (openMenuIdx === -1) buildMenus();
+}
+
+async function lockApp() {
+    if (modified && editor.value) {
+        if (!await confirmBox("Блокування", "Незбережений текст буде втрачено.\nЗаблокувати?", "Заблокувати", "Скасувати")) return;
+    }
+    try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+    cachedPin = null;
+    modified = false;
+    location.reload();
+}
+
+/* =====================================================================
+   ДІЇ: ПРАВКА
+   ===================================================================== */
+function editCmd(cmd) {
+    editor.focus();
+    try { document.execCommand(cmd); } catch (e) {}
+    updateStatus();
+}
+async function editPaste() {
+    try {
+        const t = await navigator.clipboard.readText();
+        const { selectionStart: s, selectionEnd: e } = editor;
+        replaceRange(s, e, t);
+    } catch (e) {
+        setMsg("Вставка з меню недоступна — використайте Ctrl+V", "err");
+    }
+}
+async function copyAll() {
+    if (!editor.value) return;
+    try {
+        await navigator.clipboard.writeText(editor.value);
+        setMsg("Весь текст скопійовано", "ok");
+    } catch (e) {
+        setMsg("Не вдалося скопіювати", "err");
+    }
+}
+
+/* =====================================================================
+   ДІЇ: КРИПТО (AES)
+   ===================================================================== */
+const RX_B64 = /[A-Za-z0-9+/]{56,}={0,2}/g;
+let busy = false;
+
+async function withBusy(label, fn) {
+    if (busy) return;
+    busy = true;
+    setMsg("⏳ " + label + "…", "", 0);
+    document.body.style.cursor = "progress";
+    try { await fn(); }
+    finally { busy = false; document.body.style.cursor = ""; }
+}
+
+async function doEncrypt() {
+    try { requireCrypto(); } catch (e) { setMsg(e.message, "err"); await msgBox("Криптографія", e.message); return; }
+    const t = target();
+    if (!t.text) { setMsg("Нема що шифрувати", "err"); return; }
+    if (looksLikeAes(t.text)) {
+        if (!await confirmBox("Шифрування", "Текст схожий на вже зашифроване AES-повідомлення.\nЗашифрувати ще раз?", "Зашифрувати", "Скасувати")) return;
+    }
+    await withBusy("Шифрування", async () => {
+        try {
+            replaceRange(t.start, t.end, await aesEncryptText(cachedPin, t.text));
+            setMsg(t.isSel ? "🔐 Виділення зашифровано" : "🔐 Зашифровано", "ok");
+        } catch (e) {
+            setMsg("Помилка шифрування", "err");
+            await msgBox("Помилка шифрування", e.message || String(e));
+        }
+    });
+}
+
+async function doDecrypt() {
+    try { requireCrypto(); } catch (e) { setMsg(e.message, "err"); await msgBox("Криптографія", e.message); return; }
+    const t = target();
+    if (!t.text.trim()) { setMsg("Нема що розшифровувати", "err"); return; }
+    await withBusy("Розшифрування", async () => {
+        // 1) виділення або весь текст як одне повідомлення
+        if (t.isSel || looksLikeAes(t.text)) {
+            try {
+                replaceRange(t.start, t.end, await aesDecryptText(cachedPin, t.text));
+                setMsg("🔓 Розшифровано", "ok");
+                return;
+            } catch (e) {
+                if (t.isSel) return failDecrypt();
+            }
+        }
+        // 2) пошук AES-блоків усередині тексту
+        const blocks = [];
+        for (const m of t.text.matchAll(RX_B64)) {
+            if (!looksLikeAes(m[0])) continue;
+            try { blocks.push({ start: m.index, end: m.index + m[0].length, plain: await aesDecryptText(cachedPin, m[0]) }); }
+            catch (e) { /* не наш блок або інший PIN */ }
+        }
+        if (!blocks.length) return failDecrypt();
+        for (const b of blocks.sort((a, b) => b.start - a.start)) replaceRange(b.start, b.end, b.plain);
+        editor.setSelectionRange(0, 0); scrollToCaret();
+        setMsg(blocks.length > 1 ? `🔓 Розшифровано блоків: ${blocks.length}` : "🔓 Розшифровано", "ok");
+    });
+}
+
+async function failDecrypt() {
+    setMsg("Не вдалося розшифрувати", "err");
+    await msgBox("Розшифрування",
+        "❌ Не вдалося розшифрувати дані.\n\n" +
+        "Можливі причини:\n" +
+        "• Невірний PIN\n" +
+        "• Це не AES-повідомлення цього формату\n" +
+        "• Повідомлення пошкоджене\n\n" +
+        "Щоб спробувати інший PIN — Файл → Заблокувати (Ctrl+Shift+L).");
+}
+
+async function cryptoInfo() {
+    await msgBox("Про шифрування",
+`Алгоритм ...... AES-256-GCM
+Ключ .......... PBKDF2-SHA256, ${PBKDF2_ITERATIONS.toLocaleString("uk-UA")} ітерацій
+Формат ........ base64( salt 16 б | IV 12 б | шифротекст )
+Сіль і IV ..... випадкові для кожного шифрування
+Реалізація .... ${cryptoImpl() || "НЕДОСТУПНА"}${HAS_SUBTLE ? "" : " — сторінку відкрито не по HTTPS"}
+
+Ключ виводиться з PIN, введеного при вході.
+PIN не перевіряється при вході — невірний PIN
+проявиться лише як помилка розшифрування.
+PIN зберігається тільки в цій вкладці
+до її закриття або блокування.
+
+Сумісно з AES Tool (aes-tool.html).`);
+}
+
+/* =====================================================================
+   ПОШУК / ЗАМІНА / ПЕРЕХІД
+   ===================================================================== */
+const findbar  = document.getElementById("findbar");
+const findQ    = document.getElementById("find-q");
+const findR    = document.getElementById("find-r");
+const findCase = document.getElementById("find-case");
+const findInfo = document.getElementById("find-info");
+
+function openFind(replace = false) {
+    findbar.classList.add("active");
+    findbar.classList.toggle("replace", replace);
+    const sel = editor.value.slice(editor.selectionStart, editor.selectionEnd);
+    if (sel && !sel.includes("\n")) findQ.value = sel;
+    findInfo.textContent = "";
+    findQ.focus(); findQ.select();
+}
+function closeFind() {
+    findbar.classList.remove("active");
+    editor.focus();
+}
+function norm(s) { return findCase.checked ? s : s.toLowerCase(); }
+
+function findNext(back = false, keepFocus = true) {
+    const q = findQ.value;
+    if (!q) { if (!findbar.classList.contains("active")) openFind(); return false; }
+    const hay = norm(editor.value), needle = norm(q);
+    let idx;
+    if (back) {
+        idx = hay.lastIndexOf(needle, Math.max(0, editor.selectionStart - 1));
+        if (idx === -1 || idx >= editor.selectionStart) idx = hay.lastIndexOf(needle);
+    } else {
+        idx = hay.indexOf(needle, editor.selectionEnd);
+        if (idx === -1) idx = hay.indexOf(needle);
+    }
+    if (idx === -1) { findInfo.textContent = "не знайдено"; setMsg(`«${q}» не знайдено`, "err"); return false; }
+    editor.setSelectionRange(idx, idx + q.length);
+    const active = document.activeElement;
+    scrollToCaret();
+    if (keepFocus && findbar.classList.contains("active") && active && active !== editor) active.focus();
+    let count = 0;
+    for (let i = hay.indexOf(needle); i !== -1; i = hay.indexOf(needle, i + needle.length)) count++;
+    findInfo.textContent = `збігів: ${count}`;
+    updateStatus();
+    return true;
+}
+
+function replaceOne() {
+    const q = findQ.value;
+    if (!q) return;
+    const sel = editor.value.slice(editor.selectionStart, editor.selectionEnd);
+    if (norm(sel) === norm(q)) {
+        const s = editor.selectionStart;
+        replaceRange(s, editor.selectionEnd, findR.value);
+        editor.setSelectionRange(s + findR.value.length, s + findR.value.length);
+    }
+    findNext(false);
+    findR.focus();
+}
+
+function replaceAllMatches() {
+    const q = findQ.value;
+    if (!q) return;
+    const src = editor.value, hay = norm(src), needle = norm(q);
+    let out = "", last = 0, count = 0;
+    for (let i = hay.indexOf(needle); i !== -1; i = hay.indexOf(needle, i + needle.length)) {
+        out += src.slice(last, i) + findR.value;
+        last = i + q.length;
+        count++;
+    }
+    if (!count) { findInfo.textContent = "не знайдено"; return; }
+    out += src.slice(last);
+    replaceAll(out);
+    findInfo.textContent = `замінено: ${count}`;
+    setMsg(`Замінено: ${count}`, "ok");
+    findR.focus();
+}
+
+findQ.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); findNext(e.shiftKey); }
+    if (e.key === "Escape") { e.preventDefault(); closeFind(); }
+});
+findR.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); replaceOne(); }
+    if (e.key === "Escape") { e.preventDefault(); closeFind(); }
+});
+findQ.addEventListener("input", () => { findInfo.textContent = ""; });
+document.getElementById("find-next").onclick   = () => findNext(false);
+document.getElementById("find-prev").onclick   = () => findNext(true);
+document.getElementById("find-rep1").onclick   = replaceOne;
+document.getElementById("find-repall").onclick = replaceAllMatches;
+document.getElementById("find-close").onclick  = closeFind;
+
+async function goToLine() {
+    const total = editor.value.split("\n").length;
+    const v = await promptBox("Перейти до рядка", `Номер рядка (1–${total}):`, { type: "number", value: "" });
+    if (v === null) return;
+    const n = Math.min(Math.max(parseInt(v, 10) || 1, 1), total);
+    let pos = 0;
+    for (let i = 1; i < n; i++) pos = editor.value.indexOf("\n", pos) + 1;
+    editor.setSelectionRange(pos, pos);
+    scrollToCaret();
+    updateStatus();
+}
+
+/* =====================================================================
+   ВИГЛЯД
+   ===================================================================== */
+function store(k, v) { try { localStorage.setItem("aesedit_" + k, v); } catch (e) {} }
+function load(k)     { try { return localStorage.getItem("aesedit_" + k); } catch (e) { return null; } }
+
+function setWrap(on) {
+    editor.classList.toggle("nowrap", !on);
+    editor.setAttribute("wrap", on ? "soft" : "off");
+    stWrap.textContent = on ? "Wrap" : "NoWrap";
+    store("wrap", on ? "1" : "0");
+    refreshChecks();
+}
+function toggleWrap() { setWrap(editor.classList.contains("nowrap")); }
+
+function setTheme(dos) {
+    document.body.classList.toggle("theme-dos", dos);
+    store("theme", dos ? "dos" : "dark");
+    refreshChecks();
+}
+function toggleTheme() { setTheme(!document.body.classList.contains("theme-dos")); }
+
+function setFont(delta) {
+    const cur = parseFloat(getComputedStyle(document.body).fontSize) || 15;
+    const size = delta === 0 ? 15 : Math.min(28, Math.max(10, cur + delta));
+    document.body.style.fontSize = size + "px";
+    store("font", String(size));
+}
+
+/* =====================================================================
+   ДОВІДКА
+   ===================================================================== */
+async function showKeys() {
+    await msgBox("Гарячі клавіші",
+`Меню (або F10, або Alt):
+  Alt+F — Файл      Alt+E — Правка    Alt+S — Пошук
+  Alt+C — Крипто    Alt+V — Вигляд    Alt+H — Довідка
+
+Відкрити ............ Ctrl+O
+Зберегти ............ Ctrl+S
+Зберегти як ......... Ctrl+Shift+S
+Заблокувати ......... Ctrl+Shift+L
+
+Скасувати / Повтор .. Ctrl+Z / Ctrl+Y
+Знайти .............. Ctrl+F,  далі F3 / Shift+F3
+Замінити ............ Ctrl+H
+Перейти до рядка .... Ctrl+G
+Перенос рядків ...... Alt+Z
+
+Зашифрувати ......... Ctrl+E
+Розшифрувати ........ Ctrl+D
+
+Шифрування працює з виділенням,
+а якщо виділення нема — з усім текстом.
+Розшифрування без виділення знаходить
+усі AES-блоки в тексті.
+Файл можна перетягнути у вікно.`);
+}
+async function showAbout() {
+    await msgBox("Про програму",
+`AES Edit ${APP_VERSION} — блокнот у стилі Microsoft Edit
+з вбудованим AES-256-GCM (Web Crypto, без бібліотек).
+
+Формат повідомлень сумісний з AES Tool.
+Працює повністю офлайн.
+
+PIN можна передати в адресі: файл.html?pass=PIN
+(параметр одразу прибирається з адресного рядка).`);
+}
+
+/* =====================================================================
+   МЕНЮ
+   ===================================================================== */
+const MENUS = [
+    { id: "file", label: "Файл", key: "KeyF", hint: "F", items: [
+        { label: "Новий",              act: fileNew },
+        { label: "Відкрити…",          key: "Ctrl+O",       act: fileOpen },
+        { label: "Зберегти",           key: "Ctrl+S",       act: () => fileSave(false) },
+        { label: "Зберегти як…",       key: "Ctrl+Shift+S", act: () => fileSave(true) },
+        "-",
+        { label: "Заблокувати (вийти)", key: "Ctrl+Shift+L", act: lockApp },
+    ]},
+    { id: "edit", label: "Правка", key: "KeyE", hint: "E", items: [
+        { label: "Скасувати",          key: "Ctrl+Z", act: () => editCmd("undo") },
+        { label: "Повторити",          key: "Ctrl+Y", act: () => editCmd("redo") },
+        "-",
+        { label: "Вирізати",           key: "Ctrl+X", act: () => editCmd("cut") },
+        { label: "Копіювати",          key: "Ctrl+C", act: () => editCmd("copy") },
+        { label: "Вставити",           key: "Ctrl+V", act: editPaste },
+        "-",
+        { label: "Виділити все",       key: "Ctrl+A", act: () => { editor.focus(); editor.select(); updateStatus(); } },
+        { label: "Копіювати весь текст", act: copyAll },
+    ]},
+    { id: "search", label: "Пошук", key: "KeyS", hint: "S", items: [
+        { label: "Знайти…",            key: "Ctrl+F",   act: () => openFind(false) },
+        { label: "Знайти далі",        key: "F3",       act: () => findNext(false) },
+        { label: "Знайти назад",       key: "Shift+F3", act: () => findNext(true) },
+        { label: "Замінити…",          key: "Ctrl+H",   act: () => openFind(true) },
+        "-",
+        { label: "Перейти до рядка…",  key: "Ctrl+G",   act: goToLine },
+    ]},
+    { id: "crypto", label: "Крипто", key: "KeyC", hint: "C", items: [
+        { label: "🔐 Зашифрувати",      key: "Ctrl+E",       act: doEncrypt },
+        { label: "🔓 Розшифрувати",     key: "Ctrl+D",       act: doDecrypt },
+        "-",
+        { label: "Про шифрування…",     act: cryptoInfo },
+    ]},
+    { id: "view", label: "Вигляд", key: "KeyV", hint: "V", items: [
+        { label: "Перенос рядків",     key: "Alt+Z", check: () => !editor.classList.contains("nowrap"), act: toggleWrap },
+        { label: "Класична синя тема", check: () => document.body.classList.contains("theme-dos"), act: toggleTheme },
+        "-",
+        { label: "Шрифт більший",      act: () => setFont(+1) },
+        { label: "Шрифт менший",       act: () => setFont(-1) },
+        { label: "Шрифт стандартний",  act: () => setFont(0) },
+    ]},
+    { id: "help", label: "Довідка", key: "KeyH", hint: "H", items: [
+        { label: "Гарячі клавіші",     key: "F1", act: showKeys },
+        { label: "Про програму",       act: showAbout },
+    ]},
+];
+
+const menubar = document.getElementById("menubar");
+let openMenuIdx = -1;
+let hiItemIdx = -1;
+
+function buildMenus() {
+    menubar.innerHTML = MENUS.map((m, mi) =>
+        `<div class="menu-top" data-mi="${mi}" title="Alt+${m.hint}">` +
+        `${esc(m.label)} <u>${m.hint}</u>` +
+        `<div class="menu-drop">` +
+        m.items.map((it, ii) => it === "-"
+            ? `<div class="menu-sep"></div>`
+            : `<div class="menu-item${it.check ? " check" : ""}" data-ii="${ii}"><span>${esc(it.label)}</span><span class="key">${esc(it.key || "")}</span></div>`
+        ).join("") +
+        `</div></div>`
+    ).join("") + `<div class="title"></div>`;
+
+    menubar.querySelectorAll(".menu-top").forEach(top => {
+        const mi = +top.dataset.mi;
+        top.addEventListener("mousedown", e => {
+            if (e.target.closest(".menu-drop")) return;
+            e.preventDefault();
+            openMenuIdx === mi ? closeMenus() : openMenu(mi);
+        });
+        top.addEventListener("mouseenter", () => { if (openMenuIdx !== -1 && openMenuIdx !== mi) openMenu(mi); });
+    });
+    menubar.querySelectorAll(".menu-item").forEach(el => {
+        el.addEventListener("mouseenter", () => highlight(+el.dataset.ii));
+        el.addEventListener("mousedown", e => e.preventDefault());
+        el.addEventListener("click", e => {
+            e.stopPropagation();
+            runItem(+el.closest(".menu-top").dataset.mi, +el.dataset.ii);
+        });
+    });
+}
+
+function refreshChecks() {
+    MENUS.forEach((m, mi) => m.items.forEach((it, ii) => {
+        if (it === "-" || !it.check) return;
+        const el = menubar.querySelector(`.menu-top[data-mi="${mi}"] .menu-item[data-ii="${ii}"]`);
+        if (el) el.classList.toggle("on", !!it.check());
+    }));
+}
+
+function openMenu(mi) {
+    closeMenus(false);
+    openMenuIdx = mi;
+    menubar.classList.add("active");
+    menubar.querySelector(`.menu-top[data-mi="${mi}"]`).classList.add("open");
+    refreshChecks();
+    highlight(MENUS[mi].items.findIndex(it => it !== "-"));
+}
+
+function closeMenus(refocus = true) {
+    if (openMenuIdx === -1 && !menubar.classList.contains("active")) return;
+    menubar.querySelectorAll(".menu-top.open").forEach(el => el.classList.remove("open"));
+    menubar.querySelectorAll(".menu-item.hi").forEach(el => el.classList.remove("hi"));
+    menubar.classList.remove("active");
+    openMenuIdx = -1; hiItemIdx = -1;
+    if (refocus && !dlgOpen) editor.focus();
+}
+
+function highlight(ii) {
+    menubar.querySelectorAll(".menu-item.hi").forEach(el => el.classList.remove("hi"));
+    hiItemIdx = ii;
+    const el = menubar.querySelector(`.menu-top[data-mi="${openMenuIdx}"] .menu-item[data-ii="${ii}"]`);
+    if (el) el.classList.add("hi");
+}
+
+function moveHighlight(dir) {
+    const items = MENUS[openMenuIdx].items;
+    let i = hiItemIdx;
+    for (let n = 0; n < items.length; n++) {
+        i = (i + dir + items.length) % items.length;
+        if (items[i] !== "-") { highlight(i); return; }
+    }
+}
+
+function runItem(mi, ii) {
+    const it = MENUS[mi].items[ii];
+    closeMenus();
+    if (it && it !== "-") setTimeout(() => it.act(), 0);
+}
+
+document.addEventListener("mousedown", e => {
+    if (openMenuIdx !== -1 && !e.target.closest("#menubar")) closeMenus();
+});
+
+/* =====================================================================
+   КЛАВІАТУРА (по e.code — працює в будь-якій розкладці)
+   ===================================================================== */
+let altAlone = false;
+
+document.addEventListener("keydown", e => {
+    if (dlgOpen) return;
+
+    // --- навігація по відкритому меню ---
+    if (openMenuIdx !== -1) {
+        const k = e.key;
+        if (["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "Enter", "Escape", "Home", "End"].includes(k)) e.preventDefault();
+        if (k === "ArrowDown") moveHighlight(1);
+        else if (k === "ArrowUp") moveHighlight(-1);
+        else if (k === "ArrowRight") openMenu((openMenuIdx + 1) % MENUS.length);
+        else if (k === "ArrowLeft") openMenu((openMenuIdx - 1 + MENUS.length) % MENUS.length);
+        else if (k === "Enter") runItem(openMenuIdx, hiItemIdx);
+        else if (k === "Escape" || k === "F10") { e.preventDefault(); closeMenus(); }
+        else if (e.altKey) {
+            const mi = MENUS.findIndex(m => m.key === e.code);
+            if (mi !== -1) { e.preventDefault(); openMenu(mi); }
+        }
+        return;
+    }
+
+    if (e.key === "Alt") { altAlone = true; document.body.classList.add("alt-down"); return; }
+    altAlone = false;
+
+    const ctrl = e.ctrlKey || e.metaKey, shift = e.shiftKey, alt = e.altKey, c = e.code;
+
+    // --- Alt + літера: відкрити меню ---
+    if (alt && !ctrl) {
+        const mi = MENUS.findIndex(m => m.key === c);
+        if (mi !== -1) { e.preventDefault(); openMenu(mi); return; }
+        if (c === "KeyZ") { e.preventDefault(); toggleWrap(); return; }
+    }
+
+    if (e.key === "F10") { e.preventDefault(); openMenu(0); return; }
+    if (e.key === "F1")  { e.preventDefault(); showKeys(); return; }
+    if (e.key === "F3")  { e.preventDefault(); findNext(shift); return; }
+
+    if (!ctrl || alt) return;
+    const map = {
+        "KeyO":   () => fileOpen(),
+        "KeyS":   () => fileSave(shift),
+        "KeyF":   () => openFind(false),
+        "KeyH":   () => openFind(true),
+        "KeyG":   () => { if (!shift) goToLine(); },
+        "KeyE":   () => doEncrypt(),
+        "KeyD":   () => doDecrypt(),
+        "KeyL":   () => shift && lockApp(),
+    };
+    const fn = map[c];
+    if (!fn) return;
+    // без Shift ці комбінації не перехоплюємо
+    if (c === "KeyL" && !shift) return;
+    e.preventDefault();
+    fn();
+}, true);
+
+document.addEventListener("keyup", e => {
+    document.body.classList.remove("alt-down");
+    if (e.key === "Alt" && altAlone && !dlgOpen) {
+        e.preventDefault();
+        openMenuIdx === -1 ? openMenu(0) : closeMenus();
+    }
+    altAlone = false;
+});
+window.addEventListener("blur", () => { altAlone = false; document.body.classList.remove("alt-down"); });
+
+/* ===== Tab у редакторі вставляє табуляцію ===== */
+editor.addEventListener("keydown", e => {
+    if (e.key === "Tab" && !e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey) {
+        e.preventDefault();
+        replaceRange(editor.selectionStart, editor.selectionEnd, "\t");
+    }
+});
+
+/* ===== Drag & Drop файлу ===== */
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("drop", async e => {
+    e.preventDefault();
+    const dt = e.dataTransfer;
+    if (!dt || dlgOpen) return;
+    // «ручку» на файл треба взяти синхронно, поки подія drop ще жива
+    const item = dt.items ? [...dt.items].find(i => i.kind === "file") : null;
+    const handlePromise = item && typeof item.getAsFileSystemHandle === "function"
+        ? item.getAsFileSystemHandle().catch(() => null)
+        : Promise.resolve(null);
+    const f = dt.files && dt.files[0];
+    if (!f) return;
+    if (!await confirmDiscard()) return;
+    const text = await f.text();
+    let h = await handlePromise;
+    if (h && h.kind !== "file") h = null;
+    loadText(text, f.name, h);
+    if (h) addRecent(h);
+});
+
+/* ===== Попередження про незбережене ===== */
+window.addEventListener("beforeunload", e => {
+    if (modified && editor.value) { e.preventDefault(); e.returnValue = ""; }
+});
+
+/* =====================================================================
+   GATE + СТАРТ
+   ===================================================================== */
+async function initGate() {
+    // 1) ?pass=PIN в адресі — забираємо і одразу чистимо адресний рядок
+    try {
+        const params = new URLSearchParams(location.search);
+        const urlPass = params.get("pass");
+        if (urlPass !== null) {
+            params.delete("pass");
+            const q = params.toString();
+            history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash);
+            if (urlPass) {
+                cachedPin = urlPass;
+                try { sessionStorage.setItem(SESSION_KEY, cachedPin); } catch (e) {}
+                return;
+            }
+        }
+    } catch (e) {}
+
+    // 2) кеш сесії
+    try {
+        const cached = sessionStorage.getItem(SESSION_KEY);
+        if (cached) { cachedPin = cached; return; }
+    } catch (e) {}
+
+    // 3) запит PIN (не перевіряється — будь-який непорожній)
+    editor.disabled = true;
+    await dialog({
+        title: "🔐 AES Edit " + APP_VERSION,
+        solid: true,
+        noCancel: true,
+        html: '<div style="font-size:.85em;color:#333;margin-bottom:10px">' +
+              'AES-256-GCM · PBKDF2-SHA256, 200 000 ітерацій<br>' +
+              'Шифрування виконується локально в браузері паролем, введеним нижче.<br>' +
+              'PIN діє до закриття вкладки або блокування.</div>',
+        input: { type: "password", label: "Введіть PIN:", placeholder: "PIN…" },
+        buttons: [{ label: "Відкрити", value: "ok", primary: true }],
+        validate: async (val) => {
+            if (!val) return "Введіть PIN";
+            cachedPin = val;
+            try { sessionStorage.setItem(SESSION_KEY, val); } catch (e) {}
+            return null;
+        }
+    });
+    editor.disabled = false;
+}
+
+(async function start() {
+    buildMenus();
+    await loadRecent();
+    if (load("theme") === "dos") document.body.classList.add("theme-dos");
+    const f = parseFloat(load("font")); if (f) document.body.style.fontSize = f + "px";
+    setWrap(load("wrap") !== "0");
+    updateTitle();
+    updateStatus();
+
+    try { await initGate(); }
+    catch (e) { await msgBox("Помилка", e.message || String(e)); }
+    await autoOpenLast();
+
+    editor.focus();
+    setMsg("Готово. F1 — гарячі клавіші, Alt — меню", "", 5000);
+})();
+</script>
+
+</body>
+</html>

@@ -18,3 +18,9 @@ config_real*.js
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# agecr: робочі копії з вшитим ключем, резервні копії, файли ключів
+*.local.cmd
+*.bak-*
+key.txt
+age-key*.txt

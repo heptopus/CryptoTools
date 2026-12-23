@@ -10,6 +10,7 @@
 | `pgptool/` | **PGP Edit**: HTML-редактор з OpenPGP (ключ у сторінці, пароль у blob під PIN) | v17.3 |
 | `agetool/` | **AGE Edit**: HTML-редактор з шифруванням age (X25519) | v17.3 |
 | `aestool/` | **AES Edit**: HTML-редактор, AES-256-GCM за паролем, без ключів; `worker/` — варіант для Cloudflare Worker | v17.3 |
+| `cli/agecr/` | **agecr.cmd**: шифрування й розшифрування файлів age з командного рядка; приватний ключ вшивається утилітою `agecr-setkey.cmd` | v2.0 |
 | `icons/` | **CryptoIcons.dll**: 16 іконок для панелі Total Commander | — |
 | `docs/` | Опис формату gate-blob SB2 (Argon2id + XSalsa20-Poly1305) | — |
 
@@ -27,6 +28,9 @@
    Повний exe в репозиторій не кладеться: у ньому вшитий приватний ключ. Демо-версія
    `pgpedit/pgpedit-demo.exe` містить лише відкритий ключ, тому лежить у репозиторії.
 3. **AES Edit** ключів не має, працює одразу.
+4. **agecr.cmd**: у репозиторії без приватного ключа. Вшийте свій командою
+   `agecr-setkey.cmd key.txt` або перенесіть зі старої копії: `agecr-setkey.cmd старий\agecr.cmd`
+   (див. `cli/agecr/README.md`). Робочу копію з ключем у репозиторій не кладіть.
 
 ## Збірка pgpedit.exe (Windows)
 

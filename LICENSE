@@ -31,6 +31,18 @@ pgpedit/ is a fork of Microsoft Edit (https://github.com/microsoft/edit),
 
 Libraries embedded in the HTML tools:
   OpenPGP.js v5.11.0 (pgptool)            — LGPL-3.0-or-later
+      https://github.com/openpgpjs/openpgpjs
   libsodium.js / libsodium-wrappers-sumo 0.7.15 (pgptool, agetool) — ISC
+      https://github.com/jedisct1/libsodium.js (includes libsodium, ISC,
+      https://github.com/jedisct1/libsodium)
   age-encryption (typage) (agetool)      — BSD-3-Clause
-  @noble/ciphers, @noble/hashes, @noble/curves, @scure/base — MIT
+      https://github.com/FiloSottile/typage
+  @noble/ciphers, @noble/hashes, @noble/curves, @noble/post-quantum,
+  @scure/base (agetool)                  — MIT
+      https://github.com/paulmillr
+
+Required but NOT included in this repository:
+  age (age.exe, age-keygen.exe), used by cli/agecr — BSD-3-Clause,
+      Copyright The age Authors, https://github.com/FiloSottile/age
+
+Full license texts of all third-party components: THIRD_PARTY_LICENSES.md

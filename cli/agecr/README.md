@@ -18,9 +18,11 @@
 ## Що потрібно
 
 - Windows 10/11 (Windows PowerShell 5.1 уже є в системі).
-- **age 1.1.0 або новіший**: `age.exe` і `age-keygen.exe` з
+- **age 1.1.0 або новіший** (https://github.com/FiloSottile/age): `age.exe` і `age-keygen.exe` з
   https://github.com/FiloSottile/age/releases (архів `age-v1.x.x-windows-amd64.zip`).
   Покладіть обидва exe поруч з `agecr.cmd` або в теку, яка є в `PATH`.
+- Версія age: `age --version`; який саме age.exe використовується: `where age`.
+  Оновити: завантажте новий архів з релізів і замініть age.exe та age-keygen.exe там, куди показує `where age`.
 
 ## 1. Вшити свій ключ
 
@@ -109,4 +111,5 @@ PowerShell-частини `agecr.cmd` зберігаються закодова�
 ## Ліцензія
 
 MIT © 2026 Yaroslav V. Mushkaiev (див. `LICENSE` у корені репозиторію).
-age — © Filippo Valsorda, BSD-3-Clause, у репозиторій не входить.
+age — © The age Authors (Filippo Valsorda), BSD-3-Clause, https://github.com/FiloSottile/age;
+у репозиторій не входить. Повний текст ліцензії — у `THIRD_PARTY_LICENSES.md` у корені.

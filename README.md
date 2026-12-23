@@ -49,5 +49,8 @@ copy target\release\edit.exe pgpedit.exe
 
 ## Ліцензія
 
-MIT © 2026 Yaroslav V. Mushkaiev. Сторонні бібліотеки зберігають свої ліцензії: перелік у `LICENSE`;
+MIT © 2026 Yaroslav V. Mushkaiev. Сторонні бібліотеки зберігають свої ліцензії: перелік у `LICENSE`,
+повні тексти й посилання на першоджерела — у `THIRD_PARTY_LICENSES.md`.
 `pgpedit/` — форк Microsoft Edit (MIT, © Microsoft, `pgpedit/LICENSE`).
+`cli/agecr/` працює з утилітою **age** від Filippo Valsorda (BSD-3-Clause, https://github.com/FiloSottile/age);
+age.exe у репозиторій не входить, його завантажують окремо.

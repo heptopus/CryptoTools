@@ -4,6 +4,9 @@
 # Після змін запустіть build.ps1, щоб оновити рядок -EncodedCommand.
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = New-Object System.Text.UTF8Encoding $false
+# Windows PowerShell 5.1: після chcp 65001 [Console]::InputEncoding = UTF-8 з BOM, і .NET
+# дописує BOM на початок stdin кожної програми, яку ми запускаємо з pipe (age його не приймає).
+try { [Console]::InputEncoding = New-Object System.Text.UTF8Encoding $false } catch { }
 $files = $env:FILELIST -split '\|' | Where-Object { $_ }
 $armor = $env:ARMOR -eq 'yes'
 $keys  = $env:RECIPIENTS -split '\|' | Where-Object { $_ }

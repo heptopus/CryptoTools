@@ -32,6 +32,9 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = New-Object System.Text.UTF8Encoding $false
+# Windows PowerShell 5.1: після chcp 65001 [Console]::InputEncoding = UTF-8 з BOM, і .NET
+# дописує BOM на початок stdin кожної програми, яку ми запускаємо з pipe (age його не приймає).
+try { [Console]::InputEncoding = New-Object System.Text.UTF8Encoding $false } catch { }
 $utf8 = New-Object System.Text.UTF8Encoding $false
 $lineRx = '(?m)^([ \t]*powershell(?:\.exe)?\b[^\r\n]*?-EncodedCommand[ \t]+)([A-Za-z0-9+/=]+)([ \t]*)(?=\r?$)'
 $idRx   = "(?s)(\`$identity = @'\r?\n)(.*?)(\r?\n'@)"
